@@ -294,27 +294,28 @@
   /* ===== COMPARISON TABLE ===== */
   .comparison-wrapper {
     margin-top: 3rem;
-    overflow-x: auto;
+    overflow-x: hidden;
   }
 
   .comparison-table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: 0.875rem;
+    font-size: 0.78rem;
+    table-layout: fixed;
   }
 
   .comparison-table thead th {
-    padding: 1rem 1.25rem;
+    padding: 0.6rem 0.5rem;
     text-align: left;
     font-weight: 600;
-    font-size: 0.8rem;
+    font-size: 0.7rem;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.04em;
     color: var(--text-muted);
     border-bottom: 1px solid var(--border);
     background: var(--bg-secondary);
-    white-space: nowrap;
+    word-break: break-word;
   }
 
   .comparison-table thead th:first-child {
@@ -331,10 +332,16 @@
   }
 
   .comparison-table tbody td {
-    padding: 0.875rem 1.25rem;
+    padding: 0.5rem 0.5rem;
     border-bottom: 1px solid var(--border);
     color: var(--text-secondary);
     vertical-align: top;
+    word-break: break-word;
+  }
+
+  .comparison-table thead th:first-child,
+  .comparison-table tbody td:first-child {
+    width: 11%;
   }
 
   .comparison-table tbody td:first-child {
@@ -355,87 +362,6 @@
   .check { color: var(--accent-green); font-weight: 700; }
   .cross { color: var(--accent-red); opacity: 0.7; }
   .partial { color: var(--accent-amber); }
-
-  /* ===== ARCHITECTURE ===== */
-  .arch-diagram {
-    margin-top: 3rem;
-    background: var(--gradient-card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 3rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .arch-diagram::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  }
-
-  .arch-layers {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .arch-layer {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-  }
-
-  .arch-layer-label {
-    width: 120px;
-    flex-shrink: 0;
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text-muted);
-    text-align: right;
-  }
-
-  .arch-layer-items {
-    display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-    flex: 1;
-  }
-
-  .arch-item {
-    padding: 0.625rem 1.25rem;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    font-weight: 500;
-    border: 1px solid var(--border);
-    background: var(--bg-secondary);
-    transition: all 0.2s;
-    cursor: default;
-  }
-
-  .arch-item:hover {
-    border-color: var(--border-accent);
-    box-shadow: var(--shadow-glow);
-  }
-
-  .arch-item.blue { border-color: rgba(59,130,246,0.3); color: var(--accent-bright); }
-  .arch-item.green { border-color: rgba(16,185,129,0.3); color: var(--accent-green); }
-  .arch-item.purple { border-color: rgba(139,92,246,0.3); color: var(--accent-purple); }
-  .arch-item.amber { border-color: rgba(245,158,11,0.3); color: var(--accent-amber); }
-  .arch-item.cyan { border-color: rgba(6,182,212,0.3); color: var(--accent-cyan); }
-
-  .arch-connector {
-    text-align: center;
-    padding: 0.5rem 0;
-    color: var(--text-muted);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-  }
 
   /* ===== STACK GRID ===== */
   .stack-grid {
@@ -969,8 +895,6 @@
     .metrics-grid { grid-template-columns: repeat(2, 1fr); }
     .vs-grid { grid-template-columns: 1fr; }
     .vs-divider { padding: 1rem 0; }
-    .arch-layer { flex-direction: column; align-items: flex-start; }
-    .arch-layer-label { width: auto; text-align: left; }
     nav .nav-links { display: none; }
     .section-title { font-size: 2rem; }
   }
@@ -998,7 +922,6 @@
       <li><a href="#problem">Проблема</a></li>
       <li><a href="#market">Рынок</a></li>
       <li><a href="#comparison">Сравнение</a></li>
-      <li><a href="#architecture">Архитектура</a></li>
       <li><a href="#stack">Стек</a></li>
       <li><a href="#security">Безопасность</a></li>
       <li><a href="#timeline">Roadmap</a></li>
@@ -1010,15 +933,15 @@
 <!-- HERO -->
 <div class="hero">
   <div class="hero-content">
-    <div class="hero-badge">Bank-grade Credit Pipeline</div>
+    <div class="hero-badge">Исследовательский проект — 6 месяцев</div>
     <h1>
       Кредитный конвейер<br>
       <span class="highlight">нового поколения</span>
     </h1>
     <p class="hero-desc">
-      Собственная разработка. ГОСТ-совместимый. На Rust.
-      Без legacy. Без Java. Без vendor lock-in.
-      Быстрее, безопаснее и дешевле любого вендорского решения.
+      Исследовательский проект по оценке современных технологий кредитного конвейера.
+      Цель — помочь банку сделать обоснованный выбор итогового решения:
+      собственная разработка, вендор или гибрид.
     </p>
     <div class="hero-stats">
       <div class="hero-stat">
@@ -1398,97 +1321,6 @@
 
 <div class="section-divider"><hr></div>
 
-<!-- ARCHITECTURE -->
-<section id="architecture">
-  <div class="section-label">Архитектура</div>
-  <h2 class="section-title">Модульный Rust Monorepo</h2>
-  <p class="section-subtitle">
-    14 независимых crates. Каждый модуль — отдельный микросервис. Берёшь только то, что нужно.
-  </p>
-
-  <div class="arch-diagram">
-    <div class="arch-layers">
-      <div class="arch-layer">
-        <div class="arch-layer-label">Клиенты</div>
-        <div class="arch-layer-items">
-          <div class="arch-item blue">React + Mantine (Web)</div>
-          <div class="arch-item blue">Dioxus 0.7 (Desktop)</div>
-          <div class="arch-item blue">Partner API (REST/gRPC)</div>
-          <div class="arch-item blue">Mobile SDK</div>
-        </div>
-      </div>
-
-      <div class="arch-connector">&#x2193; &nbsp; TLS 1.3 + ГОСТ cipher suites &nbsp; &#x2193;</div>
-
-      <div class="arch-layer">
-        <div class="arch-layer-label">Gateway</div>
-        <div class="arch-layer-items">
-          <div class="arch-item green">convay-gateway (axum)</div>
-          <div class="arch-item">Auth / JWT</div>
-          <div class="arch-item">Rate Limit</div>
-          <div class="arch-item">Audit Log</div>
-        </div>
-      </div>
-
-      <div class="arch-connector">&#x2193;</div>
-
-      <div class="arch-layer">
-        <div class="arch-layer-label">Core</div>
-        <div class="arch-layer-items">
-          <div class="arch-item purple">convay-bpm</div>
-          <div class="arch-item purple">convay-rules</div>
-          <div class="arch-item purple">convay-scoring (Rust client)</div>
-          <div class="arch-item amber">Python ML Service (FastAPI)</div>
-          <div class="arch-item purple">convay-antifraud</div>
-          <div class="arch-item purple">convay-documents</div>
-        </div>
-      </div>
-
-      <div class="arch-connector">&#x2193;</div>
-
-      <div class="arch-layer">
-        <div class="arch-layer-label">Интеграции</div>
-        <div class="arch-layer-items">
-          <div class="arch-item amber">convay-integration</div>
-          <div class="arch-item">НБКИ</div>
-          <div class="arch-item">ОКБ</div>
-          <div class="arch-item">ФНС</div>
-          <div class="arch-item">ФССП</div>
-          <div class="arch-item">ЕСИА</div>
-          <div class="arch-item">Росфинмониторинг</div>
-        </div>
-      </div>
-
-      <div class="arch-connector">&#x2193; &nbsp; NATS JetStream &nbsp; &#x2193;</div>
-
-      <div class="arch-layer">
-        <div class="arch-layer-label">Инфра</div>
-        <div class="arch-layer-items">
-          <div class="arch-item cyan">convay-crypto (ГОСТ)</div>
-          <div class="arch-item cyan">convay-audit</div>
-          <div class="arch-item cyan">convay-storage</div>
-          <div class="arch-item cyan">convay-reporting</div>
-          <div class="arch-item cyan">convay-notify</div>
-        </div>
-      </div>
-
-      <div class="arch-connector">&#x2193;</div>
-
-      <div class="arch-layer">
-        <div class="arch-layer-label">Data</div>
-        <div class="arch-layer-items">
-          <div class="arch-item green">GOSTDB (OLTP)</div>
-          <div class="arch-item green">GOSTDB (Analytics)</div>
-          <div class="arch-item">Redis (Cache)</div>
-          <div class="arch-item">HSM (Keys)</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="section-divider"><hr></div>
-
 <!-- STACK -->
 <section id="stack">
   <div class="section-label">Технологии</div>
@@ -1622,7 +1454,7 @@
 <!-- TIMELINE -->
 <section id="timeline">
   <div class="section-label">Roadmap</div>
-  <h2 class="section-title">16 месяцев до production</h2>
+  <h2 class="section-title">6 месяцев до production</h2>
   <p class="section-subtitle">
     7 фаз. От фундамента до production-ready с пентестом и <span class="tip" data-tip="Disaster Recovery — тестирование аварийного восстановления: имитация отказа ЦОД и проверка, что система поднимается в заданное время с минимальной потерей данных">DR-тестированием</span>.
   </p>
